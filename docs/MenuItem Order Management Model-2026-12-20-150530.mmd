@@ -1,0 +1,94 @@
+classDiagram
+    class MenuItem {
+        - urunAdi : String
+        - kategori : String
+        - fiyat : double
+        + MenuItem(urunAdi : String, kategori : String, fiyat : double)
+        + getUrunAdi()
+String
+        + setUrunAdi(urunAdi : String)
+void
+        + getKategori()
+String
+        + setKategori(kategori : String)
+void
+        + getFiyat()
+double
+        + setFiyat(fiyat : double)
+void
+        + toString()
+String
+    }
+    class Order {
+        - siparisUrunleri : ArrayList~MenuItem~
+        - siparisNotu : String
+        + Order()
+        + urunEkle(item : MenuItem)
+boolean
+        + urunSil(item : MenuItem)
+boolean
+        + toplamTutarHesapla()
+double
+        + siparisiTemizle()
+void
+        + getSiparisUrunleri() ArrayList~MenuItem~
+        + setSiparisUrunleri(siparisUrunleri : ArrayList~MenuItem~)
+void
+        + getSiparisNotu()
+String
+        + setSiparisNotu(siparisNotu : String)
+void
+    }
+    class Table {
+        - masaNo : int
+        - doluMu : boolean
+        - aktifSiparis : Order
+        + Table(masaNo : int)
+        + masayiAc()
+void
+        + masayiKapat()
+void
+        + toplamTutarGetir()
+double
+        + getMasaNo()
+int
+        + setMasaNo(masaNo : int)
+void
+        + getAktifSiparis()
+Order
+        + setAktifSiparis(aktifSiparis : Order)
+void
+        + isDoluMu()
+boolean
+        + setDoluMu(doluMu : boolean)
+void
+    }
+    class CafeFrame {
+        - masalar : ArrayList~Table~
+        - masaButonlari : ArrayList~JButton~
+        - menuModeli : DefaultComboBoxModel~MenuItem~
+        - seciliMasa : Table
+        - yeniAdField : JTextField
+        - yeniKategoriField : JTextField
+        - yeniFiyatField : JTextField
+        - notField : JTextField
+        - tabloModeli : DefaultTableModel
+        - siparisTablosu : JTable
+        - durumLabel : JLabel
+        - toplamLabel : JLabel
+        - masaPaneli : JPanel
+        - masaSayisi : int
+        + main(args : String[])
+void
+        + CafeFrame()
+        + onYukleme()
+void
+        + masaSec(masa : Table)
+void
+        + ekraniGuncelle()
+void
+    }
+    Table "1" *-- "1" Order : aktifSiparis
+    Order "1" o-- "0..*" MenuItem : siparisUrunleri
+    CafeFrame "1" --> "8" Table : masalar
+    CafeFrame "1" --> "0..*" MenuItem : menuModeli
