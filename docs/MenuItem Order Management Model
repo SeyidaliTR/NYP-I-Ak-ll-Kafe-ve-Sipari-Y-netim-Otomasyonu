@@ -1,0 +1,73 @@
+classDiagram
+    direction LR
+
+    class CafeFrame {
+        -ArrayList~Table~ masalar
+        -ArrayList~JButton~ masaButonlari
+        -DefaultComboBoxModel~MenuItem~ menuModeli
+        -Table seciliMasa
+        -JTextField yeniAdField
+        -JTextField yeniKategoriField
+        -JTextField yeniFiyatField
+        -JTextField notField
+        -DefaultTableModel tabloModeli
+        -JTable siparisTablosu
+        -JLabel durumLabel
+        -JLabel toplamLabel
+        -JPanel masaPaneli
+        -int masaSayisi
+        +main(String[] args)$ void
+        +CafeFrame()
+        +onYukleme() void
+        +masaSec(Table masa) void
+        +ekraniGuncelle() void
+    }
+
+    class Table {
+        -int masaNo
+        -boolean doluMu
+        -Order aktifSiparis
+        +Table(int masaNo)
+        +masayiAc() void
+        +masayiKapat() void
+        +toplamTutarGetir() double
+        +getMasaNo() int
+        +setMasaNo(int masaNo) void
+        +getAktifSiparis() Order
+        +setAktifSiparis(Order aktifSiparis) void
+        +isDoluMu() boolean
+        +setDoluMu(boolean doluMu) void
+    }
+
+    class Order {
+        -ArrayList~MenuItem~ siparisUrunleri
+        -String siparisNotu
+        +Order()
+        +urunEkle(MenuItem item) boolean
+        +urunSil(MenuItem item) boolean
+        +toplamTutarHesapla() double
+        +siparisiTemizle() void
+        +getSiparisUrunleri() ArrayList~MenuItem~
+        +setSiparisUrunleri(ArrayList~MenuItem~ siparisUrunleri) void
+        +getSiparisNotu() String
+        +setSiparisNotu(String siparisNotu) void
+    }
+
+    class MenuItem {
+        -String urunAdi
+        -String kategori
+        -double fiyat
+        +MenuItem(String urunAdi, String kategori, double fiyat)
+        +getUrunAdi() String
+        +setUrunAdi(String urunAdi) void
+        +getKategori() String
+        +setKategori(String kategori) void
+        +getFiyat() double
+        +setFiyat(double fiyat) void
+        +toString() String
+    }
+
+    CafeFrame "1" --> "8" Table : masalar / seciliMasa
+    Table "1" *-- "1" Order : aktifSiparis
+    Order "1" o-- "0..*" MenuItem : siparisUrunleri
+    CafeFrame "1" ..> "0..*" MenuItem : menuModeli
